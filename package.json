@@ -1,0 +1,50 @@
+{
+  "name": "ky-cookies",
+  "version": "0.0.0",
+  "description": "Store and send cookies in ky requests",
+  "license": "MIT",
+  "repository": "Richienb/ky-cookies",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "del-cli dist && tsc",
+    "test": "xo && ava && tsc && tsd",
+    "prepublishOnly": "del-cli dist && tsc"
+  },
+  "files": [
+    "dist"
+  ],
+  "types": "dist/index.d.ts",
+  "keywords": [
+    "function",
+    "batch",
+    "interval"
+  ],
+  "devDependencies": {
+    "@sindresorhus/tsconfig": "^8.0.1",
+    "ava": "^6.4.1",
+    "del-cli": "^7.0.0",
+    "express": "^5.1.0",
+    "koa": "^3.0.1",
+    "time-span": "^5.1.0",
+    "ts-node": "^10.9.2",
+    "tsd": "^0.33.0",
+    "typescript": "^5.9.2",
+    "xo": "^1.2.2"
+  },
+  "ava": {
+    "extensions": {
+      "ts": "module"
+    },
+    "nodeArguments": [
+      "--import=ts-node/esm"
+    ]
+  },
+  "dependencies": {
+    "ky": "^1.10.0",
+    "tough-cookie": "^6.0.0"
+  }
+}
